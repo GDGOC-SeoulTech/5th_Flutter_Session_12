@@ -1,8 +1,15 @@
 import 'dart:io';
 import 'dart:convert';
 
+//전체흐름
+// 서버 실행
+//   → 포트 8080 열고 대기
+//     → 클라이언트 접속하면 _handleClient() 호출
+//       → 메시지 오면 모두에게 브로드캐스트
+
 final Set<WebSocket> clients = {};
 
+// 1. 서버시작 :
 void main() async {
   // 0.0.0.0 = 모든 IP에서 접속 허용, 8080 = 포트 번호
   final server = await HttpServer.bind('0.0.0.0', 8080);
@@ -18,11 +25,14 @@ void main() async {
     }
   }
 }
+// 2. 클라이언트 처리
 
 void _handleClient(WebSocket socket) {
   // 새로 접속한 클라이언트 저장
   clients.add(socket);
   print('🟢 접속: 현재 ${clients.length}명');
+
+  // 메세지를 받으면 -> 모든 사람에게 뿌림.
 
   socket.listen(
     (data) {
@@ -44,7 +54,7 @@ void _handleClient(WebSocket socket) {
   );
 }
 
-// 현재 기기의 로컬 IP 주소 가져오기
+// 4. 현재 기기의 로컬 IP 주소 가져오기
 Future<String> _getLocalIp() async {
   final interfaces = await NetworkInterface.list();
   for (final interface in interfaces) {

@@ -6,6 +6,7 @@ void main() {
   runApp(const ChatApp());
 }
 
+// 1. 프로그램의 시작점 (랜딩페이지))
 class ChatApp extends StatelessWidget {
   const ChatApp({super.key});
 
@@ -22,6 +23,8 @@ class ChatApp extends StatelessWidget {
     );
   }
 }
+//2. 닉네임 입력화면
+//
 
 class JoinScreen extends StatefulWidget {
   const JoinScreen({super.key});
@@ -30,11 +33,13 @@ class JoinScreen extends StatefulWidget {
   State<JoinScreen> createState() => _JoinScreenState();
 }
 
+// 상태변수들
 class _JoinScreenState extends State<JoinScreen> {
   final _nicknameController = TextEditingController();
-  final _ipController = TextEditingController(text: '192.168.0.');
+  final _ipController = TextEditingController(text: 'XXX.XXX.0.');
   bool _isConnecting = false;
   String? _error;
+// 3.  connect함수
 
   Future<void> _connect() async {
     final nickname = _nicknameController.text.trim();
@@ -51,9 +56,12 @@ class _JoinScreenState extends State<JoinScreen> {
     });
 
     try {
+      // 서버에 연결 시도
       final socket = await WebSocket.connect('ws://$ip:8080');
 
       if (!mounted) return;
+
+      //연결 성공 시 -> 채팅화면으로 이동
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -67,6 +75,7 @@ class _JoinScreenState extends State<JoinScreen> {
       });
     }
   }
+  // 4. build함수 는 UI를 그리는 담당이다.
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +98,7 @@ class _JoinScreenState extends State<JoinScreen> {
                 ),
               ),
               const SizedBox(height: 40),
-              // 발표자가 공유한 IP 입력
+              // 공유한 IP 입력
               TextField(
                 controller: _ipController,
                 decoration: InputDecoration(
